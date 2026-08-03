@@ -1,0 +1,36 @@
+node <<'EOF'
+const bcrypt = require('bcrypt');
+const prisma = require('./src/lib/prisma');
+
+(async () => {
+  const password = 'Admin@1234';
+  const hash = await bcrypt.hash(password, 10);
+
+  await prisma.lab.upsert({
+    where: { id: 1 },
+    update: { name: 'Esthetic Dental Ceramics' },
+    create: { id: 1, name: 'Esthetic Dental Ceramics' },
+  });
+
+  await prisma.user.create({
+    data: {
+      id: '1',
+      labId: 1,
+      name: 'Admin',
+      email: 'admin@estheticdental.co.nz',
+      passwordHash: hash,
+      role: 'admin',
+      department: null,
+      active: true,
+    },
+  });
+
+  console.log('Admin created');
+  console.log('email: admin@estheticdental.co.nz');
+  console.log('password: Admin@1234');
+  await prisma.$disconnect();
+})().catch(async (e) => {
+  console.error(e);
+  process.exit(1);
+});
+EOF

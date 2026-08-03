@@ -1,0 +1,8 @@
+﻿node_modules/
+.next/
+out/
+build/
+coverage/
+dentallabbackend/node_modules/
+dentallabbackend/uploads/
+*.tsbuildinfo
